@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Интерактивная Контент-Стратегия: Mynewgenerationxxi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+       .nav-button {
+            transition: all 0.3s ease;
+            /* Added padding-bottom to make the tap area larger on mobile */
+            padding-bottom: 0.5rem; 
+        }
+       .nav-button.active {
+            color: #4f46e5;
+            border-bottom-color: #4f46e5;
+            font-weight: 600;
+        }
+       .nav-button:not(.active) {
+            color: #4b5563;
+            border-bottom-color: transparent;
+        }
+       .main-section {
+            display: none;
+        }
+       .main-section.active {
+            display: block;
+        }
+       .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 64rem;
+            margin-left: auto;
+            margin-right: auto;
+            height: 20rem; /* Adjusted for better mobile fit */
+            max-height: 320px; /* Adjusted for better mobile fit */
+        }
+       .interactive-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+       .interactive-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+       .details-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+        }
+       .details-panel.open {
+            max-height: 800px; /* Increased max-height to handle content expansion on smaller screens */
+            transition: max-height 0.5s ease-in;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="min-h-screen">
+        <header class="bg-white shadow-sm sticky top-0 z-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center">
+                <h1 class="text-2xl font-bold text-indigo-600">Стратегия Mynewgenerationxxi</h1>
+            </div>
+            
+            <nav class="bg-white border-t border-gray-200 shadow-md">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex space-x-4 overflow-x-auto whitespace-nowrap pt-1 pb-1"> 
+                        <button class="nav-button inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" data-section="dashboard">Сводка</button>
+                        <button class="nav-button inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" data-section="niche-analysis">Анализ Ниши</button>
+                        <button class="nav-button inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" data-section="safety-strategy">Стратегия "Безопасность"</button>
+                        <button class="nav-button inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" data-section="content-plan">Контент-План</button>
+                        <button class="nav-button inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" data-section="takeaways">Выводы</button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+
+            <section id="dashboard" class="main-section">
+                <div class="text-center mb-8 sm:mb-12">
+                    <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Главная Стратегия: Отстройка от "Врага"</h2>
+                    <p class="mt-2 sm:mt-4 text-lg sm:text-xl text-gray-600">Ваш клиент продает не "ретрит", а премиальный, безопасный психо-эмоциональный 'апгрейд' для успешных людей.</p>
+                </div>
+                
+                <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg mb-6 sm:mb-8">
+                    <h3 class="text-xl sm:text-2xl font-semibold text-center mb-4 sm:mb-6">Диагноз Текущего Канала</h3>
+                    <p class="text-center text-gray-700 max-w-2xl mx-auto text-sm sm:text-base">Текущий канал <a href="https://www.youtube.com/@Mynewgenerationxxi" target="_blank" class="text-indigo-600 hover:underline">@Mynewgenerationxxi</a> — это портфолио рекламных роликов. Его нужно перезапускать с нуля.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                    <div class="bg-red-50 p-6 sm:p-8 rounded-2xl shadow-lg border-2 border-red-200">
+                        <h3 class="flex items-center text-2xl sm:text-3xl font-bold text-red-700 mb-3 sm:mb-4">
+                            <span class="text-3xl sm:text-4xl mr-3">👻</span> "Анти-Ниша" (Враг)
+                        </h3>
+                        <p class="text-base sm:text-lg text-red-800 mb-3 sm:mb-4">Массовая эзотерика, ретриты с "сущностями", "порталами" и "чистками".</p>
+                        <ul class="list-none space-y-2 text-sm sm:text-base">
+                            <li class="flex items-start">
+                                <span class="text-red-500 font-bold mr-2 text-xl">❌</span>
+                                <span class="text-gray-700">**Фокус:** Сенсации, "магия", быстрые решения.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-red-500 font-bold mr-2 text-xl">❌</span>
+                                <span class="text-gray-700">**Риск:** Высокий, нет протоколов безопасности.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-indigo-50 p-6 sm:p-8 rounded-2xl shadow-lg border-2 border-indigo-200">
+                        <h3 class="flex items-center text-2xl sm:text-3xl font-bold text-indigo-700 mb-3 sm:mb-4">
+                            <span class="text-3xl sm:text-4xl mr-3">🧠</span> "Наша Ниша" (Герой)
+                        </h3>
+                        <p class="text-base sm:text-lg text-indigo-800 mb-3 sm:mb-4">Премиальный коучинг, нейробиология, high-performance для предпринимателей.</p>
+                        <ul class="list-none space-y-2 text-sm sm:text-base">
+                            <li class="flex items-start">
+                                <span class="text-green-500 font-bold mr-2 text-xl">✅</span>
+                                <span class="text-gray-700">**Фокус:** Результат (ROI), наука, безопасность.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-green-500 font-bold mr-2 text-xl">✅</span>
+                                <span class="text-gray-700">**Основа:** Протоколы безопасности, психология.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="niche-analysis" class="main-section">
+                <div class="text-center mb-8 sm:mb-12">
+                    <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Анализ Ниши: Фокус Контента</h2>
+                    <p class="mt-2 sm:mt-4 text-lg sm:text-xl text-gray-600">Этот график наглядно демонстрирует разницу в фокусе контента.</p>
+                </div>
+                
+                <div class="bg-white p-4 sm:p-8 rounded-2xl shadow-lg mb-8 sm:mb-12">
+                    <div class="chart-container">
+                        <canvas id="nicheChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                    <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg">
+                        <h3 class="text-xl sm:text-2xl font-semibold text-red-700 mb-4">"Анти-Ниша": Вирусные Хуки (Крючки)</h3>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700 text-sm sm:text-base">
+                            <li>"Я чуть не сошла с ума на..."</li>
+                            <li>"Никогда не ездите на ретриты, пока не..."</li>
+                            <li>"Что от вас скрывают гуру..."</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg">
+                        <h3 class="text-xl sm:text-2xl font-semibold text-indigo-700 mb-4">"Наша Ниша": Экспертные Хуки (Крючки)</h3>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700 text-sm sm:text-base">
+                            <li>"Почему CEO из списка Forbes медитируют..."</li>
+                            <li>"3 научных способа победить хроническую усталость..."</li>
+                            <li>"Этот метод используют топ-менеджеры Google..."</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="safety-strategy" class="main-section">
+                <div class="text-center mb-8 sm:mb-12">
+                    <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Стратегия "Безопасность": Ответ на Главный Страх</h2>
+                    <p class="mt-2 sm:mt-4 text-lg sm:text-xl text-gray-600">Мы "возглавляем хейт" и превращаем его в наше УТП. Кликните на каждый пункт, чтобы увидеть детали.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                    <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg">
+                        <h3 class="text-xl sm:text-2xl font-semibold text-red-700 mb-4 sm:mb-6">"Красные Флаги" Небезопасных Ретритов</h3>
+                        <div class="space-y-4" id="red-flags-container">
+                            <div class="border-b border-gray-200 pb-3 sm:pb-4">
+                                <button class="interactive-toggle text-base sm:text-lg font-semibold text-gray-800 w-full text-left flex justify-between items-center">
+                                    <span>🚩 1. Разговоры о "демонах" и "сущностях"</span>
+                                    <span class="text-xl font-bold text-gray-400 toggle-icon">+</span>
+                                </button>
+                                <div class="details-panel pt-2">
+                                    <p class="text-gray-600 text-sm sm:text-base">**В чем опасность:** Это снимает с человека ответственность и является прямым путем к индукции психоза.</p>
+                                </div>
+                            </div>
+                            <div class="border-b border-gray-200 pb-3 sm:pb-4">
+                                <button class="interactive-toggle text-base sm:text-lg font-semibold text-gray-800 w-full text-left flex justify-between items-center">
+                                    <span>🚩 2. Отсутствие психологической квалификации</span>
+                                    <span class="text-xl font-bold text-gray-400 toggle-icon">+</span>
+                                </button>
+                                <div class="details-panel pt-2">
+                                    <p class="text-gray-600 text-sm sm:text-base">**В чем опасность:** "Гуру" не сможет распознать начало психоза и "собрать" клиента обратно.</p>
+                                </div>
+                            </div>
+                            <div class="border-b border-gray-200 pb-3 sm:pb-4">
+                                <button class="interactive-toggle text-base sm:text-lg font-semibold text-gray-800 w-full text-left flex justify-between items-center">
+                                    <span>🚩 3. Обещание "решить все проблемы"</span>
+                                    <span class="text-xl font-bold text-gray-400 toggle-icon">+</span>
+                                </button>
+                                <div class="details-panel pt-2">
+                                    <p class="text-gray-600 text-sm sm:text-base">**В чем опасность:** Создание завышенных ожиданий. Когда "чуда" не происходит, клиент испытывает фрустрацию и вину.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg">
+                        <h3 class="text-xl sm:text-2xl font-semibold text-indigo-700 mb-4 sm:mb-6">Наш Протокол Безопасности (УТП)</h3>
+                        <div class="space-y-4" id="safety-protocol-container">
+                            <div class="border-b border-gray-200 pb-3 sm:pb-4">
+                                <button class="interactive-toggle text-base sm:text-lg font-semibold text-gray-800 w-full text-left flex justify-between items-center">
+                                    <span>✅ 1. Сертифицированные специалисты</span>
+                                    <span class="text-xl font-bold text-gray-400 toggle-icon">+</span>
+                                </button>
+                                <div class="details-panel pt-2">
+                                    <p class="text-gray-600 text-sm sm:text-base">**Что это дает:** Наши ведущие — клинические психологи и психотерапевты.</p>
+                                </div>
+                            </div>
+                             <div class="border-b border-gray-200 pb-3 sm:pb-4">
+                                <button class="interactive-toggle text-base sm:text-lg font-semibold text-gray-800 w-full text-left flex justify-between items-center">
+                                    <span>✅ 2. Предварительное анкетирование</span>
+                                    <span class="text-xl font-bold text-gray-400 toggle-icon">+</span>
+                                </button>
+                                <div class="details-panel pt-2">
+                                    <p class="text-gray-600 text-sm sm:text-base">**Что это дает:** Мы отсеиваем людей в нестабильных состояниях. Мы готовы отказать клиенту, если видим риск.</p>
+                                </div>
+                            </div>
+                             <div class="border-b border-gray-200 pb-3 sm:pb-4">
+                                <button class="interactive-toggle text-base sm:text-lg font-semibold text-gray-800 w-full text-left flex justify-between items-center">
+                                    <span>✅ 3. Научно-обоснованные практики</span>
+                                    <span class="text-xl font-bold text-gray-400 toggle-icon">+</span>
+                                </button>
+                                <div class="details-panel pt-2">
+                                    <p class="text-gray-600 text-sm sm:text-base">**Что это дает:** Мы используем CBT, майндфулнесс, телесные практики с доказанной эффективностью.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="content-plan" class="main-section">
+                <div class="text-center mb-8 sm:mb-12">
+                    <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Предлагаемый Контент-План</h2>
+                    <p class="mt-2 sm:mt-4 text-lg sm:text-xl text-gray-600">Три ключевые рубрики для привлечения трафика, построения доверия и прямых продаж.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                    
+                    <div class="flex flex-col space-y-4 sm:space-y-6">
+                        <h3 class="text-xl sm:text-2xl font-semibold text-center text-red-700">Рубрика 1: "Разбор Полетов" (Трафик)</h3>
+                        <div class="interactive-card bg-white p-4 sm:p-6 rounded-2xl shadow-lg cursor-pointer interactive-toggle">
+                            <h4 class="text-base sm:text-lg font-semibold text-gray-900">Разбор рекламы "Изгнание демонов"</h4>
+                            <div class="details-panel mt-2">
+                                <p class="text-xs sm:text-sm text-gray-600">**Формат:** Реакция. Эксперт спокойно, научно комментирует, в чем опасность.</p>
+                                <p class="text-xs sm:text-sm text-gray-600 mt-2">**Цель:** Привлечь хайповый трафик и сразу отстроить себя как "адекватного" эксперта.</p>
+                            </div>
+                        </div>
+                        <div class="interactive-card bg-white p-4 sm:p-6 rounded-2xl shadow-lg cursor-pointer interactive-toggle">
+                            <h4 class="text-base sm:text-lg font-semibold text-gray-900">"Прошлые Жизни" — это маркетинг?</h4>
+                            <div class="details-panel mt-2">
+                                <p class="text-xs sm:text-sm text-gray-600">**Формат:** "Говорящая голова" эксперта.</p>
+                                <p class="text-xs sm:text-sm text-gray-600 mt-2">**Цель:** Объяснить, как работают эти техники с точки зрения психологии (как метафора).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col space-y-4 sm:space-y-6">
+                        <h3 class="text-xl sm:text-2xl font-semibold text-center text-indigo-700">Рубрика 2: "Наука Перезагрузки" (Доверие)</h3>
+                        <div class="interactive-card bg-white p-4 sm:p-6 rounded-2xl shadow-lg cursor-pointer interactive-toggle">
+                            <h4 class="text-base sm:text-lg font-semibold text-gray-900">Нейробиология Выгорания</h4>
+                            <div class="details-panel mt-2">
+                                <p class="text-xs sm:text-sm text-gray-600">**Формат:** Эксперт у флипчарта или с качественной инфографикой.</p>
+                                <p class="text-xs sm:text-sm text-gray-600 mt-2">**Цель:** Дать ЦА научное объяснение их состоянию. Показать глубокую экспертность.</p>
+                            </div>
+                        </div>
+                        <div class="interactive-card bg-white p-4 sm:p-6 rounded-2xl shadow-lg cursor-pointer interactive-toggle">
+                            <h4 class="text-base sm:text-lg font-semibold text-gray-900">Кому ретрит КАТЕГОРИЧЕСКИ запрещен?</h4>
+                            <div class="details-panel mt-2">
+                                <p class="text-xs sm:text-sm text-gray-600">**Формат:** Интервью с приглашенным психотерапевтом.</p>
+                                <p class="text-xs sm:text-sm text-gray-600 mt-2">**Цель:** Повысить доверие. Мы готовы отказать клиенту, потому что ценим безопасность.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col space-y-4 sm:space-y-6">
+                        <h3 class="text-xl sm:text-2xl font-semibold text-center text-green-700">Рубрика 3: "Кейсы $5k" (Продажа)</h3>
+                        <div class="interactive-card bg-white p-4 sm:p-6 rounded-2xl shadow-lg cursor-pointer interactive-toggle">
+                            <h4 class="text-base sm:text-lg font-semibold text-gray-900">"Я — банкир. Зачем я отдал $5000"</h4>
+                            <div class="details-panel mt-2">
+                                <p class="text-xs sm:text-sm text-gray-600">**Формат:** "Дорогое" интервью с реальным клиентом.</p>
+                                <p class="text-xs sm:text-sm text-gray-600 mt-2">**Цель:** Социальное доказательство. Фокус на **результате**, а не на "чуде".</p>
+                            </div>
+                        </div>
+                        <div class="interactive-card bg-white p-4 sm:p-6 rounded-2xl shadow-lg cursor-pointer interactive-toggle">
+                            <h4 class="text-base sm:text-lg font-semibold text-gray-900">Один день на вилле (Без эзотерики)</h4>
+                            <div class="details-panel mt-2">
+                                <p class="text-xs sm:text-sm text-gray-600">**Формат:** Эстетичный, кинематографичный влог. </p>
+                                <p class="text-xs sm:text-sm text-gray-600 mt-2">**Цель:** Продать атмосферу роскоши, тишины, безопасности и нетворкинга.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section id="takeaways" class="main-section">
+                <div class="text-center mb-8 sm:mb-12">
+                    <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Ключевые Выводы и Рекомендации</h2>
+                    <p class="mt-2 sm:mt-4 text-lg sm:text-xl text-gray-600">Успех зависит от 100% следования этой стратегии.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                    <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg text-center">
+                        <span class="text-5xl sm:text-6xl">🍏</span>
+                        <h3 class="text-xl sm:text-2xl font-semibold text-gray-900 mt-3 sm:mt-4 mb-2">Позиционирование</h3>
+                        <p class="text-gray-600 text-sm sm:text-base">"Мы — Apple в мире ретритов". Мы — про дизайн, безопасность и результат.</p>
+                    </div>
+                    <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg text-center">
+                        <span class="text-5xl sm:text-6xl">🛡️</span>
+                        <h3 class="text-xl sm:text-2xl font-semibold text-gray-900 mt-3 sm:mt-4 mb-2">Главный Враг</h3>
+                        <p class="text-gray-600 text-sm sm:text-base">Наш главный враг — **страх** и **скепсис** платежеспособной аудитории. Весь контент должен работать с этим страхом.</p>
+                    </div>
+                    <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg text-center">
+                        <span class="text-5xl sm:text-6xl">💎</span>
+                        <h3 class="text-xl sm:text-2xl font-semibold text-gray-900 mt-3 sm:mt-4 mb-2">Визуал и Язык</h3>
+                        <p class="text-gray-600 text-sm sm:text-base">Все должно быть "дорого". Ваша вилла — ключевой актив. Начать с русского, затем дублировать на английский и испанский.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navButtons = document.querySelectorAll('.nav-button');
+            const sections = document.querySelectorAll('.main-section');
+            const interactiveToggles = document.querySelectorAll('.interactive-toggle');
+
+            function showSection(sectionId) {
+                sections.forEach(section => {
+                    if (section.id === sectionId) {
+                        section.classList.add('active');
+                    } else {
+                        section.classList.remove('active');
+                    }
+                });
+
+                navButtons.forEach(button => {
+                    if (button.dataset.section === sectionId) {
+                        button.classList.add('active');
+                    } else {
+                        button.classList.remove('active');
+                    }
+                });
+                
+                // Scroll to top when switching sections for better mobile UX
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            navButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    showSection(button.dataset.section);
+                });
+            });
+
+            interactiveToggles.forEach(toggle => {
+                toggle.addEventListener('click', () => {
+                    // Check if the next element is the details panel, otherwise check children
+                    let detailsPanel = toggle.nextElementSibling;
+                    if (!detailsPanel ||!detailsPanel.classList.contains('details-panel')) {
+                        detailsPanel = toggle.querySelector('.details-panel');
+                    }
+                    
+                    const icon = toggle.querySelector('.toggle-icon');
+                    
+                    if (detailsPanel.classList.contains('open')) {
+                        detailsPanel.classList.remove('open');
+                        if(icon) icon.textContent = '+';
+                    } else {
+                        detailsPanel.classList.add('open');
+                        if(icon) icon.textContent = '-';
+                    }
+                });
+            });
+
+            // Ensure the dashboard is shown immediately
+            showSection('dashboard');
+
+            function initNicheChart() {
+                const ctx = document.getElementById('nicheChart').getContext('2d');
+                if (window.myNicheChart) {
+                    window.myNicheChart.destroy();
+                }
+                window.myNicheChart = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Эмоции/Сенсации', 'Научная База', 'Безопасность/Протокол', 'Результат/ROI'],
+                        datasets: [
+                            {
+                                label: 'Наша Ниша (Герой)',
+                                data: [15, 90, 95, 80], // Низкий акцент на сенсациях, высокий на науке и безопасности
+                                backgroundColor: 'rgba(79, 70, 229, 0.8)',
+                                borderColor: 'rgba(79, 70, 229, 1)',
+                                borderWidth: 1
+                            },
+                            {
+                                label: 'Анти-Ниша (Враг)',
+                                data: [85, 10, 5, 40], // Высокий акцент на сенсациях, низкий на науке и безопасности
+                                backgroundColor: 'rgba(220, 38, 38, 0.8)',
+                                borderColor: 'rgba(220, 38, 38, 1)',
+                                borderWidth: 1
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: 'Фокус Контента: Сравнение Ниш (%)',
+                                font: {
+                                    size: 14,
+                                    weight: 'bold'
+                                },
+                                color: '#111827'
+                            },
+                            tooltip: {
+                                mode: 'index',
+                                intersect: false,
+                            },
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    font: {
+                                        size: 10 // Smaller font for mobile
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 100,
+                                ticks: {
+                                    callback: function(value) {
+                                        return value + '%'
+                                    }
+                                }
+                            },
+                            x: {
+                                ticks: {
+                                    font: {
+                                        size: 10 // Smaller font for mobile
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            if (document.getElementById('nicheChart')) {
+                // Initialize the chart if the section is viewed or once the DOM loads
+                const nicheAnalysisButton = document.querySelector('button[data-section="niche-analysis"]');
+                if (nicheAnalysisButton) {
+                    nicheAnalysisButton.addEventListener('click', () => {
+                        setTimeout(initNicheChart, 0);
+                    });
+                }
+                // Initial check in case it's the first active section
+                if (document.getElementById('niche-analysis').classList.contains('active')) {
+                     setTimeout(initNicheChart, 0);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
